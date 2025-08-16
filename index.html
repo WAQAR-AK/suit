@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Profile Photo (BG + Suit)</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Human.js (bundled with TFJS) -->
+  <script src="https://cdn.jsdelivr.net/npm/@vladmandic/human@3.3.5/dist/human.js"></script>
+</head>
+<body>
+  <header class="container">
+    <h1>Smart Profile Photo</h1>
+    <p>Upload a portrait. We'll keep the face, swap the background to LinkedIn blue or white, and overlay a clean business suit.</p>
+  </header>
+
+  <main class="container grid">
+    <section class="panel">
+      <h2>1) Upload</h2>
+      <label class="dropzone" id="dropzone">
+        <input id="fileInput" type="file" accept="image/*" />
+        <span>Drag & drop, or click to choose a photo</span>
+      </label>
+
+      <div class="controls">
+        <h3>2) Options</h3>
+
+        <div class="row">
+          <label>Background</label>
+          <div class="seg">
+            <label><input type="radio" name="bg" value="#0A66C2" checked /> LinkedIn blue</label>
+            <label><input type="radio" name="bg" value="#ffffff" /> White</label>
+          </div>
+        </div>
+
+        <div class="row">
+          <label>Suit</label>
+          <div class="seg">
+            <label><input type="checkbox" id="enableSuit" checked /> Add suit overlay</label>
+          </div>
+        </div>
+
+        <div class="row">
+          <label>Suit color</label>
+          <select id="suitColor">
+            <option value="#1e2a39" selected>Navy</option>
+            <option value="#2b2b2b">Charcoal</option>
+            <option value="#101010">Black</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label>Tie color</label>
+          <select id="tieColor">
+            <option value="#b30000" selected>Red</option>
+            <option value="#0A66C2">Blue</option>
+            <option value="#333333">Grey</option>
+            <option value="#006400">Green</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label>Crop</label>
+          <div class="seg">
+            <label><input type="checkbox" id="cropSquare" /> 1:1 square</label>
+          </div>
+        </div>
+
+        <div class="row">
+          <label>Export</label>
+          <div class="seg">
+            <select id="exportFormat">
+              <option value="png" selected>PNG (transparent edges kept)</option>
+              <option value="jpg">JPG</option>
+            </select>
+            <select id="exportSize">
+              <option value="1024" selected>1024 px</option>
+              <option value="1536">1536 px</option>
+              <option value="2048">2048 px</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="processBtn" disabled>Process</button>
+          <button id="downloadBtn" disabled>Download</button>
+        </div>
+
+        <p class="hint">
+          All processing happens in your browser. No uploads.
+        </p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Preview</h2>
+      <canvas id="preview" width="0" height="0" aria-label="Result preview"></canvas>
+      <details>
+        <summary>See original (debug)</summary>
+        <canvas id="original" width="0" height="0"></canvas>
+      </details>
+      <div id="status"></div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <small>
+      Powered by <a href="https://github.com/vladmandic/human" target="_blank" rel="noreferrer">Human.js</a> for body segmentation + pose.
+    </small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
